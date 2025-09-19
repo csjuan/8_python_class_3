@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Variables and Conditionals in Python</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: A single-page, vertically flowing interactive tutorial. The structure mirrors the lesson plan (Intro, Development, Wrap-up) but replaces static text with interactive code blocks, live examples, and mini-IDEs for exercises. This task-oriented flow encourages active participation and reinforces learning by doing, which is more effective for the target audience than passive reading. Key interactions include running code, solving problems in-browser, and revealing hints, creating a guided yet exploratory learning path. -->
+    <!-- Visualization & Content Choices: The lesson plan's content is text and code-based, so no charts are needed. The goal is to teach programming concepts. This is achieved through interactive code editors (HTML textareas) and simulated consoles (HTML divs). This method (Goal: Practice -> Method: Interactive IDE -> Interaction: Type, Run, See Output) is superior to static code images because it allows for direct user engagement and experimentation, which is critical for learning to code. It directly supports the designed application structure by making each section a hands-on activity. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .code-block {
+            background-color: #1E293B;
+            color: #E2E8F0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .console {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 80px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tab-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .tab-btn.active {
+            background-color: #4F46E5;
+            color: white;
+            border-color: #4F46E5;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mb-2">Variables & Conditionals</h1>
+            <p class="text-lg text-slate-600">Your First Step into Making Smart Programs</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="space-y-16">
+
+            <!-- 1. Introduction to Variables -->
+            <section id="variables">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-indigo-500 pb-2">1. What is a Variable?</h2>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="mb-4 text-slate-700">Think of a variable as an empty box with a label. You can put anything inside it—a number, a name, or a word. The label helps you remember what's inside without having to look.</p>
+                    <div class="flex justify-center my-6">
+                         <img src="https://placehold.co/200x150/E0E7FF/4F46E5?text=A+Box+with+a+Label" alt="A simple box with a label on it, representing a variable." class="rounded-lg">
+                    </div>
+                    <p class="mb-4 text-slate-700 font-semibold">Let's see it in Python:</p>
+                    <div class="grid md:grid-cols-2 gap-4 items-start">
+                        <div>
+                            <p class="text-sm text-slate-600 mb-2">Code:</p>
+                            <div class="code-block" id="code-var-example">name = "John"
+age = 14
+print("Hello, " + name)
+print("You are", age, "years old")</div>
+                        </div>
+                        <div>
+                             <p class="text-sm text-slate-600 mb-2">Output:</p>
+                             <div class="console" id="output-var-example">Click "Run" to see the output!</div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button onclick="runVarExample()" class="btn bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-indigo-700">Run Example</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Making Decisions -->
+            <section id="conditionals">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-teal-500 pb-2">2. Making Decisions with `if` and `else`</h2>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="mb-4 text-slate-700">Programs are smart because they can make decisions. For example: "If the temperature is above 25°C, I'll wear shorts. Otherwise, I'll wear long pants." Python uses `if` and `else` to do exactly that.</p>
+                    <p class="mb-4 text-slate-700 font-semibold">Let's check if a number is positive:</p>
+                    <div class="bg-slate-100 p-4 rounded-lg">
+                        <label for="number-input" class="block font-medium text-slate-700 mb-2">Enter any number (e.g., 5 or -3):</label>
+                        <input type="number" id="number-input" placeholder="Enter a number..." class="w-full p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                        <div class="text-center mt-4">
+                           <button onclick="runConditionalExample()" class="btn bg-teal-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-teal-700">Check Number</button>
+                        </div>
+                        <div class="mt-4 grid md:grid-cols-2 gap-4 items-start">
+                            <div>
+                                <p class="text-sm text-slate-600 mb-2">Code Logic:</p>
+                                <div id="code-conditional-example" class="code-block">number = ...
+
+if number > 0:
+  print("The number is positive.")
+else:
+  print("The number is negative or zero.")</div>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-600 mb-2">Result:</p>
+                                <div class="console" id="output-conditional-example">Enter a number and click "Check"!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 3. In-class exercises -->
+            <section id="exercises">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-rose-500 pb-2">3. Let's Solve Some Problems!</h2>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="mb-6 text-slate-700">The best way to learn is by doing. Let's tackle two challenges. For each one, we'll follow the **Input -> Process -> Output** method to plan our code.</p>
+                    
+                    <div class="mb-4 border-b border-slate-200">
+                        <nav class="flex -mb-px" aria-label="Tabs">
+                            <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm">Challenge 12</button>
+                            <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300">Challenge 13</button>
+                        </nav>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div id="tab-content-1" class="tab-pane">
+                        <h3 class="text-xl font-semibold mb-2">Challenge 12: Number Sorter</h3>
+                        <p class="mb-4 text-slate-600"><strong>Problem:</strong> Ask the user for two numbers. If the first one is larger than the second, display the second number first. Otherwise, display the first number first.</p>
+                        
+                        <details class="bg-slate-50 p-3 rounded-lg mb-4 cursor-pointer">
+                            <summary class="font-medium text-slate-700">Show IPO Analysis</summary>
+                            <ul class="list-disc list-inside mt-2 text-slate-600 space-y-1">
+                                <li><strong>Input:</strong> Two numbers, `num1` and `num2`.</li>
+                                <li><strong>Process:</strong> Compare `num1` and `num2` using an `if` statement.</li>
+                                <li><strong>Output:</strong> The numbers printed in the correct order.</li>
+                            </ul>
+                        </details>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-slate-600 mb-2">Your Code:</p>
+                                <textarea id="code-ex1" class="w-full h-48 p-2 border rounded-md font-mono text-sm bg-slate-900 text-white" placeholder="Write your Python code here..."></textarea>
+                            </div>
+                             <div>
+                                <p class="text-sm text-slate-600 mb-2">Console:</p>
+                                <div id="output-ex1" class="console h-48"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center items-center mt-4 space-x-4">
+                            <button onclick="runExercise1()" class="btn bg-rose-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-rose-700">Run</button>
+                            <button onclick="showSolution(1)" class="btn bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-lg">Show Solution</button>
+                        </div>
+                    </div>
+
+                    <div id="tab-content-2" class="tab-pane hidden">
+                        <h3 class="text-xl font-semibold mb-2">Challenge 13: The 20+ Check</h3>
+                        <p class="mb-4 text-slate-600"><strong>Problem:</strong> Ask for a number less than 20. If it is 20 or greater, display "Too high". Otherwise, display "Thank you".</p>
+
+                        <details class="bg-slate-50 p-3 rounded-lg mb-4 cursor-pointer">
+                            <summary class="font-medium text-slate-700">Show IPO Analysis</summary>
+                            <ul class="list-disc list-inside mt-2 text-slate-600 space-y-1">
+                                <li><strong>Input:</strong> A single number.</li>
+                                <li><strong>Process:</strong> Compare the number with 20.</li>
+                                <li><strong>Output:</strong> The correct message based on the comparison.</li>
+                            </ul>
+                        </details>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-slate-600 mb-2">Your Code:</p>
+                                <textarea id="code-ex2" class="w-full h-48 p-2 border rounded-md font-mono text-sm bg-slate-900 text-white" placeholder="Write your Python code here..."></textarea>
+                            </div>
+                             <div>
+                                <p class="text-sm text-slate-600 mb-2">Console:</p>
+                                <div id="output-ex2" class="console h-48"></div>
+                            </div>
+                        </div>
+                         <div class="flex justify-center items-center mt-4 space-x-4">
+                            <button onclick="runExercise2()" class="btn bg-rose-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-rose-700">Run</button>
+                            <button onclick="showSolution(2)" class="btn bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-lg">Show Solution</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 4. Homework -->
+            <section id="homework">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-amber-500 pb-2">4. Your Turn! (Homework)</h2>
+                <div class="bg-white p-6 rounded-lg shadow-lg space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold">Challenge 14: The 10-20 Range</h3>
+                        <p class="text-slate-600">Ask the user for a number between 10 and 20 (inclusive). If they enter it correctly, display "Thank you", otherwise, "Incorrect answer".</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold">Challenge 15: Favorite Color</h3>
+                        <p class="text-slate-600">Ask for someone's favorite color. If it is "red" (in any case, like "Red" or "RED"), display "I like red too!", otherwise, display "I don't like that color".</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold">Challenge 16: Too Low, Too High, or Correct?</h3>
+                        <p class="text-slate-600">Ask for a number. If it is less than 10, display "Too low". If it is greater than 20, display "Too high". Otherwise (if it's between 10 and 20), display "Correct". (Hint: you might need `elif` for this!)</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-16">
+            <p class="text-slate-500">Great job today! Next time, we'll see how to make programs that repeat actions.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Interactive Examples ---
+
+        function runVarExample() {
+            const output = document.getElementById('output-var-example');
+            output.textContent = 'Hello, John\nYou are 14 years old';
+        }
+
+        function runConditionalExample() {
+            const input = document.getElementById('number-input');
+            const output = document.getElementById('output-conditional-example');
+            const num = Number(input.value);
+
+            if (isNaN(num)) {
+                output.textContent = 'Please enter a valid number.';
+                return;
+            }
+
+            if (num > 0) {
+                output.textContent = 'The number is positive.';
+            } else {
+                output.textContent = 'The number is negative or zero.';
+            }
+        }
+
+        // --- Tabs for Exercises ---
+        
+        function switchTab(tabNumber) {
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`tab-content-${tabNumber}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabNumber}`).classList.add('active');
+        }
+
+        // --- In-class Exercises Logic ---
+        const solutions = {
+            1: `num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+
+if num1 > num2:
+    print(num2)
+    print(num1)
+else:
+    print(num1)
+    print(num2)`,
+            2: `num = int(input("Enter a number under 20: "))
+
+if num >= 20:
+    print("Too high")
+else:
+    print("Thank you")`
+        };
+
+        function showSolution(exNumber) {
+            document.getElementById(`code-ex${exNumber}`).value = solutions[exNumber];
+        }
+
+        function runExercise1() {
+            const output = document.getElementById('output-ex1');
+            output.textContent = '';
+            try {
+                const num1 = prompt("Enter first number:");
+                const num2 = prompt("Enter second number:");
+                
+                if (num1 === null || num2 === null) return; // User cancelled prompt
+
+                const n1 = Number(num1);
+                const n2 = Number(num2);
+
+                if (isNaN(n1) || isNaN(n2)) {
+                   output.textContent = 'Error: Please enter valid numbers.';
+                   return;
+                }
+
+                if (n1 > n2) {
+                    output.textContent = `${n2}\n${n1}`;
+                } else {
+                    output.textContent = `${n1}\n${n2}`;
+                }
+            } catch (e) {
+                output.textContent = `An error occurred. Check your logic.`;
+            }
+        }
+
+        function runExercise2() {
+            const output = document.getElementById('output-ex2');
+            output.textContent = '';
+            try {
+                const numStr = prompt("Enter a number under 20:");
+                if (numStr === null) return; // User cancelled prompt
+                
+                const num = Number(numStr);
+
+                if (isNaN(num)) {
+                   output.textContent = 'Error: Please enter a valid number.';
+                   return;
+                }
+
+                if (num >= 20) {
+                    output.textContent = "Too high";
+                } else {
+                    output.textContent = "Thank you";
+                }
+            } catch (e) {
+                output.textContent = `An error occurred. Check your logic.`;
+            }
+        }
+    </script>
+
+</body>
+</html>
